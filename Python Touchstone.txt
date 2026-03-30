@@ -1,0 +1,25 @@
+import random
+
+# Exactly 10 students
+students = [
+    "Student1", "Student2", "Student3", "Student4", "Student5",
+    "Student6", "Student7", "Student8", "Student9", "Student10"
+]
+
+# Five color groups
+colors = ["Red", "Yellow", "Green", "Blue", "Purple"]
+
+# Shuffle students randomly
+random.shuffle(students)
+
+# Create empty groups
+groups = {color: [] for color in colors}
+
+# Assign students evenly across the five groups
+for i, student in enumerate(students):
+    group_color = colors[i % len(colors)]
+    groups[group_color].append(student)
+
+# Display results
+for color, members in groups.items():
+    print(f"{color} Group: {members}")
